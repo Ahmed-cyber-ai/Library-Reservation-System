@@ -1,7 +1,7 @@
 # Library & Book Reservation System (Spring Boot + Angular 14)
 
 ## 1. تشغيل الباك إند (Spring Boot)
-1. تأكد أن MySQL شغال على بورت `3306` (اليوزر `root` بدون باسورد، أو عدله في `backend/src/main/resources/application.properties`).
+1. تأكد أن MySQL شغال على بورت `3306`
 2. ادخل على مجلد `backend` وشغّل المشروع:
    ```bash
    cd backend
