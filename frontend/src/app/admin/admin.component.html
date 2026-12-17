@@ -1,0 +1,48 @@
+<div class="container mt-4">
+  <div class="d-flex justify-content-between mb-3">
+    <h3>Librarian Dashboard</h3>
+    <button class="btn btn-outline-danger btn-sm" (click)="logout()">Logout</button>
+  </div>
+
+  <h5>Add Book</h5>
+  <form (ngSubmit)="addBook()" class="row g-2 mb-4">
+    <div class="col"><input name="title" class="form-control" placeholder="Title" [(ngModel)]="newBook.title" required></div>
+    <div class="col"><input name="author" class="form-control" placeholder="Author" [(ngModel)]="newBook.author" required></div>
+    <div class="col"><input name="category" class="form-control" placeholder="Category" [(ngModel)]="newBook.category" required></div>
+    <div class="col"><input name="copies" type="number" class="form-control" [(ngModel)]="newBook.availableCopies" required></div>
+    <div class="col"><button type="submit" class="btn btn-success w-100">Add</button></div>
+  </form>
+
+  <h5>Books</h5>
+  <table class="table table-bordered mb-4">
+    <thead>
+      <tr><th>Title</th><th>Author</th><th>Copies</th><th>Action</th></tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let b of books">
+        <td>{{ b.title }}</td>
+        <td>{{ b.author }}</td>
+        <td>{{ b.availableCopies }}</td>
+        <td><button class="btn btn-sm btn-danger" (click)="deleteBook(b.id)">Delete</button></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h5>All Reservations</h5>
+  <table class="table table-bordered">
+    <thead>
+      <tr><th>Book</th><th>Student</th><th>Status</th><th>Action</th></tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let r of reservations">
+        <td>{{ r.bookTitle }}</td>
+        <td>{{ r.studentUsername }}</td>
+        <td>{{ r.status }}</td>
+        <td>
+          <button *ngIf="r.status === 'PENDING'" class="btn btn-sm btn-primary me-1" (click)="changeStatus(r.id, 'BORROWED')">Approve</button>
+          <button *ngIf="r.status === 'BORROWED'" class="btn btn-sm btn-success" (click)="changeStatus(r.id, 'RETURNED')">Return</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

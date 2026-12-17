@@ -1,0 +1,10 @@
+<div class="container mt-5" style="max-width: 400px;">
+  <h3>Library Login</h3>
+  <form (ngSubmit)="login()" #loginForm="ngForm">
+    <input type="text" name="username" class="form-control mb-2" placeholder="Username" required [(ngModel)]="username">
+    <input type="password" name="password" class="form-control mb-2" placeholder="Password" required [(ngModel)]="password">
+    <button type="submit" class="btn btn-primary w-100" [disabled]="loginForm.invalid">Login</button>
+    <p *ngIf="errorMessage" class="text-danger mt-2">{{ errorMessage }}</p>
+  </form>
+  <small class="text-muted">Demo: student / student123 | admin / admin123</small>
+</div>
